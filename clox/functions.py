@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """clox functions."""
-from typing import Optional
+from typing import Optional, Any
 from types import ModuleType
 import os
 import sys
