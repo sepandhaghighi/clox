@@ -74,7 +74,7 @@ def get_face(index: int) -> str:
     return FACES_MAP[index]
 
 
-def resolve_color(color: str, prefix: Any) -> None:
+def resolve_color(color: str, prefix: Any) -> str:
     """
     Resolve colorama attribute name.
 
