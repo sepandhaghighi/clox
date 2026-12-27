@@ -74,6 +74,21 @@ def get_face(index: int) -> str:
     return FACES_MAP[index]
 
 
+def resolve_color(color: str, prefix: Any) -> None:
+    """
+    Resolve colorama attribute name.
+
+    :param color: color name
+    :param prefix: colorama attribute prefix
+    """
+    color = color.strip().upper()
+    if color == "RANDOM":
+        color = random.choice(COLORS_LIST)
+    if color.startswith("LIGHT"):
+        color += "_EX"
+    return getattr(prefix, color, "")
+
+
 def set_color(color: str) -> None:
     """
     Set text color.
