@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """clox functions."""
-from typing import Optional
+from typing import Optional, Any
 from types import ModuleType
 import os
 import sys
@@ -74,6 +74,21 @@ def get_face(index: int) -> str:
     return FACES_MAP[index]
 
 
+def resolve_color(color: str, prefix: Any) -> str:
+    """
+    Resolve colorama attribute name.
+
+    :param color: color name
+    :param prefix: colorama attribute prefix
+    """
+    color = color.strip().upper()
+    if color == "RANDOM":
+        color = random.choice(COLORS_LIST)
+    if color.startswith("LIGHT"):
+        color += "_EX"
+    return getattr(prefix, color, "")
+
+
 def set_color(color: str) -> None:
     """
     Set text color.
@@ -81,12 +96,7 @@ def set_color(color: str) -> None:
     :param color: color name
     """
     if color:
-        color = color.strip().upper()
-        if color == "RANDOM":
-            color = random.choice(COLORS_LIST)
-        if color.startswith("LIGHT"):
-            color += "_EX"
-        print(getattr(Fore, color, ""), end="")
+        print(resolve_color(color, Fore), end="")
 
 
 def set_bg_color(bg_color: str) -> None:
@@ -96,12 +106,7 @@ def set_bg_color(bg_color: str) -> None:
     :param bg_color: background color name
     """
     if bg_color:
-        bg_color = bg_color.strip().upper()
-        if bg_color == "RANDOM":
-            bg_color = random.choice(COLORS_LIST)
-        if bg_color.startswith("LIGHT"):
-            bg_color += "_EX"
-        print(getattr(Back, bg_color, ""))
+        print(resolve_color(bg_color, Back))
 
 
 def set_intensity(intensity: str) -> None:
